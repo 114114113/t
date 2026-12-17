@@ -306,10 +306,9 @@
 
     function parseCSV(text) {
       // 移除 UTF-8 BOM
-      const cleanText = text.replace(/^﻿/, '');
+      const cleanText = text.replace(/^\uFEFF/, '');
       const lines = cleanText
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(line => line.length > 0);
 
